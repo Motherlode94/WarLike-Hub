@@ -48,3 +48,7 @@ La page [Portefeuille des applications](portefeuille.html) répertorie les **32 
 - Les dépôts `GAME_HUB-v2` et `Music-Generator` n'ont pas de README racine accessible à cette revue ; leur code n'a pas été audité fonctionnellement ici.
 
 Vérification : `node --test tests/portfolio.test.mjs` et workflow `portfolio.yml`.
+
+## Version et politique de sécurité
+
+Version 0.1.0 (`package.json`). Le site est servi avec la politique de `_headers` : scripts de ce site uniquement ; seule l'API publique de GitHub peut être jointe. `tests/policy.test.mjs` vérifie que les pages la respectent.
