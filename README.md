@@ -1,54 +1,87 @@
-# WarLike Hub
+# WarLike — panorama de l’écosystème
 
-Portail **autonome** de l'univers WarLike, indépendant des dépôts **WarLike Server**, **WarLike Mail**, **WarLike Engine** et **WarLike Modeliser**.
+WarLike rassemble des moteurs, services, outils de création, jeux et ressources. **WarLike Hub** est le portail et le registre : il ne remplace ni les moteurs, ni les backends, ni les applications autonomes.
 
-## Fonctionnalités
+## Architecture canonique
 
-- Annuaire de 43 entrées (applications, services et dépôts techniques), contrôlé sur GitHub et Cloudflare Pages le 28 novembre 2026. Les liens vers un dépôt sont distingués des sites ; un déploiement réussi ne certifie pas les fonctions ni les permissions.
-- Filtres Création, Communauté, Outils personnels, Éducation, Équipe & serveur
-- Recherche instantanée et favoris enregistrés **localement** dans le navigateur
-- Interface responsive, cartes et icônes SVG
-- Navigation mobile par menu latéral, accessible au clavier (Échap, focus contenu), fermeture au clic extérieur et après choix d'un dossier
-- Cartes, recherche et zones tactiles adaptées aux petits écrans, prise en charge des marges de sécurité mobiles
-- Liens séparés vers le Hub et vers l'infrastructure privée `/serveur`
+| Composant | Dépôt | Rôle |
+| --- | --- | --- |
+| **Engine** | [WarLike-Engine](https://github.com/Motherlode94/WarLike-Engine) | Moteur de jeu et éditeur; runtime des jeux qui l’intègrent. Sa notice propriétaire est maintenue. |
+| **Server** | [WarLike-Server](https://github.com/Motherlode94/WarLike-Server) | Identité, API et données persistantes des services connectés, sur Cloudflare. |
+| **Hub** | [WarLike-Hub](https://github.com/Motherlode94/WarLike-Hub) | Portail autonome, annuaire et point d’entrée vers les applications; favoris locaux au navigateur. |
+| **Desktop** | [WarLike_DeskTop](https://github.com/Motherlode94/WarLike_DeskTop) *(privé)* | Composant bureau en développement; dépôt non accessible au public. |
 
-## Hébergement
+**Séparation des responsabilités :** le Hub catalogue et relie les projets; le Server fournit les fonctions backend; Engine fournit le runtime aux jeux qui en dépendent. Une application autonome n’est pas présentée comme dépendante de ces composants si elle ne l’est pas.
 
-Application statique, sans compilation ni dépendance externe. Pour Cloudflare Pages ou GitHub Pages, publier la racine du dépôt. Pour le développement local :
+## Dépôts publics
 
-```sh
-python -m http.server 8080
-```
+Les liens mènent aux sources; ils ne certifient ni la disponibilité d’un déploiement ni une validation de bout en bout.
 
-## Sécurité et migration
+- [CodeDuo-Academy](https://github.com/Motherlode94/CodeDuo-Academy)
+- [DIVINE-SHADOW](https://github.com/Motherlode94/DIVINE-SHADOW)
+- [GAME_HUB-v2](https://github.com/Motherlode94/GAME_HUB-v2)
+- [GAMEdesign-Course](https://github.com/Motherlode94/GAMEdesign-Course)
+- [multi-funiverse-adventure](https://github.com/Motherlode94/multi-funiverse-adventure)
+- [Music-Generator](https://github.com/Motherlode94/Music-Generator)
+- [skills-copilot-codespaces-vscode](https://github.com/Motherlode94/skills-copilot-codespaces-vscode)
+- [W-Visual-Code](https://github.com/Motherlode94/W-Visual-Code)
+- [WAR-A-R](https://github.com/Motherlode94/WAR-A-R)
+- [WAR-MASTER-LAB](https://github.com/Motherlode94/WAR-MASTER-LAB)
+- [WAR-Multi-Dimension-Framework](https://github.com/Motherlode94/WAR-Multi-Dimension-Framework)
+- [WAR-Multiverse.](https://github.com/Motherlode94/WAR-Multiverse.)
+- [WarLike-Academy](https://github.com/Motherlode94/WarLike-Academy)
+- [WarLike-Android-Hub](https://github.com/Motherlode94/WarLike-Android-Hub)
+- [WarLike-ANIMATED](https://github.com/Motherlode94/WarLike-ANIMATED)
+- [WarLike-Asset-Stores](https://github.com/Motherlode94/WarLike-Asset-Stores)
+- [WarLike-Bible-](https://github.com/Motherlode94/WarLike-Bible-)
+- [Warlike-Browser](https://github.com/Motherlode94/Warlike-Browser)
+- [WarLike-Business](https://github.com/Motherlode94/WarLike-Business)
+- [WarLike-Chat](https://github.com/Motherlode94/WarLike-Chat)
+- [WarLike-Control-Center](https://github.com/Motherlode94/WarLike-Control-Center)
+- [WarLike-Crypte](https://github.com/Motherlode94/WarLike-Crypte)
+- [WarLike-Designer](https://github.com/Motherlode94/WarLike-Designer)
+- [WarLike-Ebook](https://github.com/Motherlode94/WarLike-Ebook)
+- [WarLike-Experience](https://github.com/Motherlode94/WarLike-Experience)
+- [WarLike-Gaming](https://github.com/Motherlode94/WarLike-Gaming)
+- [WarLike-Heart](https://github.com/Motherlode94/WarLike-Heart)
+- [WarLike-HelianA](https://github.com/Motherlode94/WarLike-HelianA)
+- [WarLike-Image-to-3D](https://github.com/Motherlode94/WarLike-Image-to-3D)
+- [WarLike-Library](https://github.com/Motherlode94/WarLike-Library)
+- [WarLike-Mail](https://github.com/Motherlode94/WarLike-Mail)
+- [WarLike-MCP](https://github.com/Motherlode94/WarLike-MCP)
+- [WarLike-MISC](https://github.com/Motherlode94/WarLike-MISC)
+- [WarLike-Modeliser](https://github.com/Motherlode94/WarLike-Modeliser)
+- [WarLike-Monteur](https://github.com/Motherlode94/WarLike-Monteur)
+- [WarLike-Music-Industry-Center](https://github.com/Motherlode94/WarLike-Music-Industry-Center)
+- [WarLike-Networks](https://github.com/Motherlode94/WarLike-Networks)
+- [WarLike-Node](https://github.com/Motherlode94/WarLike-Node)
+- [WARLIKE-ONE](https://github.com/Motherlode94/WARLIKE-ONE)
+- [WarLike-Online](https://github.com/Motherlode94/WarLike-Online)
+- [WarLike-OSA](https://github.com/Motherlode94/WarLike-OSA)
+- [WarLike-OSW](https://github.com/Motherlode94/WarLike-OSW)
+- [WarLike-PDF](https://github.com/Motherlode94/WarLike-PDF)
+- [WarLike-Radio](https://github.com/Motherlode94/WarLike-Radio)
+- [WarLike-Records](https://github.com/Motherlode94/WarLike-Records)
+- [WarLike-Rig-Studio](https://github.com/Motherlode94/WarLike-Rig-Studio)
+- [WarLike-Studio](https://github.com/Motherlode94/WarLike-Studio)
+- [WarLike-Telecom](https://github.com/Motherlode94/WarLike-Telecom)
+- [WarLike-Themes](https://github.com/Motherlode94/WarLike-Themes)
+- [WarLike-Tower](https://github.com/Motherlode94/WarLike-Tower)
+- [WarLike-Virtual-Idols](https://github.com/Motherlode94/WarLike-Virtual-Idols)
+- [WarScripts](https://github.com/Motherlode94/WarScripts)
+- [WarWebAssembly](https://github.com/Motherlode94/WarWebAssembly)
 
-Le Hub est un **lanceur public**, pas un serveur d'authentification. Il ne stocke ni mots de passe, ni jetons ni messages. Les liens d'administration sont visibles comme destinations mais **les autorisations doivent être appliquées par WarLike Server**. Le statut « site externe » n'est pas une vérification de disponibilité ni d'accès.
+## Contribuer et vérifier
 
-La version historique du Hub reste actuellement accessible à la racine de `https://warlike-server.vikktor7.chatgpt.site/`. La migration de cette ancienne route et la publication d'un domaine dédié à WarLike Hub sont des opérations distinctes à effectuer sur l'hébergement ; elles **ne sont pas déclenchées** par les fichiers de ce dépôt.
+Chaque dépôt conserve ses propres outils et commandes. Les workflows GitHub Actions sont spécifiques aux projets; consultez `.github/workflows/` et le README concerné. Pour ce Hub, lancez `npm test`; en local : `python -m http.server 8080`.
 
-## Structure
+Consultez [CONTRIBUTING.md](CONTRIBUTING.md) avant une pull request. Les assets, polices, échantillons et composants tiers conservent leurs licences et attributions propres.
 
-- `index.html` : application et structure sémantique
-- `style.css` : interface et adaptation mobile
-- `app.js` : catalogue, dossiers, recherche et favoris
+## Licences et documentation
 
-## Contrôles mobiles
+La licence applicable est indiquée dans le fichier `LICENSE` de chaque dépôt et ne remplace pas les licences des composants tiers. **WarLike-Engine** et **WarLike-Studio** conservent leurs notices de droits propriétaires; **WarLike-Library** conserve MIT. Le clone GitHub Skills conserve son régime d’origine. Le dépôt Desktop privé n’est pas inclus dans la politique de licence des dépôts publics.
 
-Vérifier à 320, 375, 430 et 768 px : menu ouvrable et fermable, contenu accessible sans débordement horizontal, recherche fonctionnelle, tous les dossiers disponibles, liens d'applications utilisables et favoris persistants. Le contrôle syntaxique JavaScript et la présence des identifiants DOM ont été vérifiés ; la validation visuelle et tactile sur Android/iOS reste à réaliser.
+- [Portefeuille des applications](portefeuille.html) · [Registre JSON](portfolio/warlike-applications.json)
+- [Audit transversal](portfolio/AUDIT_TRANSVERSAL_2026-11-16.md) · [Guide du Hub](guide.html)
 
-
-## Portefeuille de l'écosystème WarLike — audit du 16 novembre 2026
-
-La page [Portefeuille des applications](portefeuille.html) répertorie les **32 dépôts GitHub accessibles** sous Motherlode94, au-delà de l'annuaire des applications publiques du Hub.
-
-- [Registre JSON vérifiable](portfolio/warlike-applications.json) : nom du dépôt, fonction, catégorie, priorité, dépendances, prochaine validation et lien GitHub.
-- [Audit transversal détaillé](portfolio/AUDIT_TRANSVERSAL_2026-11-16.md) : P0/P1/P2, critères de sortie, ordre d'intégration et limites des vérifications.
-- Recherche et filtres dans le navigateur, sans compte et sans accès aux secrets.
-- **Important :** l'audit est documentaire et ne revendique **aucune production validée de bout en bout**. Le registre ne remplace pas les vérifications Cloudflare, les tests réels ni les revues de sécurité.
-- Les dépôts `GAME_HUB-v2` et `Music-Generator` n'ont pas de README racine accessible à cette revue ; leur code n'a pas été audité fonctionnellement ici.
-
-Vérification : `node --test tests/portfolio.test.mjs` et workflow `portfolio.yml`.
-
-## Version et politique de sécurité
-
-Version 0.1.0 (`package.json`). Le site est servi avec la politique de `_headers` : scripts de ce site uniquement ; seule l'API publique de GitHub peut être jointe. `tests/policy.test.mjs` vérifie que les pages la respectent.
+Le Hub est une application statique sans compilation. Publiez la racine sur Cloudflare Pages ou GitHub Pages. Le Hub ne gère pas l’authentification : les autorisations doivent rester côté WarLike Server.
