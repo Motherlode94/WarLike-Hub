@@ -8,6 +8,8 @@ html[data-warlike-app="warlike-hub"]{
 }
 html[data-warlike-app="warlike-hub"] :is(.brand strong,.crumb,.mobileBrand,.hero h1,.directoryHeading h2,.card h3,.roadmapCard h3,.notice strong){color:var(--wl-text)}
 html[data-warlike-app="warlike-hub"] :is(.brand small,.sideLabel,.eyebrow,.tag,.footSide,.info,.hero p,.card p,.notice p,.sideNote p,.roadmapIntro,.roadmapCard p,.cardFoot small,.inner>footer){color:var(--wl-text-muted)}
+/* Explicit section context wins over the shared shell's accent selector. */
+html[data-warlike-app="warlike-hub"] :is(.hero,.directoryHeading) .eyebrow{color:var(--hub-link)}
 html[data-warlike-app="warlike-hub"] :is(.toplinks,.crumb span,.search input::placeholder){color:var(--wl-text-muted)}
 html[data-warlike-app="warlike-hub"] :is(.sideNote a,.cardFoot a,.roadmapLaunch,.mobileExplore,.mobileBrand span,.hero em){color:var(--hub-link)}
 html[data-warlike-app="warlike-hub"] :is(.toplinks a,.sideNote a,.cardFoot a,.roadmapLaunch,.mobileExplore):hover{color:var(--hub-link);text-decoration:underline}
