@@ -1,26 +1,47 @@
-/* WarLike Hub — canonical palette mapped to existing dark interface */
-:root{--wl-forest:#37463D;--wl-slate:#5B696B;--wl-graphite:#535953;--wl-ivory:#F8FBF1;--wl-sage:#C5C5A9;
---wl-bg:#17211B;--wl-surface:#233027;--wl-surface-alt:#37463D;--wl-text:#F8FBF1;--wl-text-muted:#D4DCCA;--wl-border:#596A5C;--wl-primary:#C5C5A9;--wl-primary-text:#17211B;--wl-focus:#C5C5A9}
-:root,body{color:var(--wl-text);background:var(--wl-bg)}
-.side{background:#17211B;border-color:var(--wl-border)}
-.topbar,.mobileHeader{background:var(--wl-bg);border-color:var(--wl-border)}
-.brand strong,.crumb,.toplinks,.hero h1,.directoryHeading h2,.card h3{color:var(--wl-ivory)}
-.mark{background:var(--wl-forest);border-color:var(--wl-sage);color:var(--wl-ivory)}
-.brand small,.sideLabel,.eyebrow,.tag{color:var(--wl-sage)}
-.nav button{color:#E7EBDD}
-.nav button:hover,.nav button[aria-current="true"]{background:var(--wl-forest);color:var(--wl-ivory)}
-.nav button span{background:var(--wl-graphite);color:var(--wl-ivory)}
-.sideNote,.search,.empty,.notice{background:var(--wl-surface);border-color:var(--wl-border);color:var(--wl-text)}
-.sideNote p,.hero p,.card p,.notice p,.toplinks,.info,.cardFoot small{color:#D4DCCA}
-.sideNote a,.cardFoot a,.hero em{color:var(--wl-sage)}
-.hero{background:radial-gradient(ellipse at 84% 14%,#5B696B45,transparent 55%),linear-gradient(110deg,#37463D,#233027);border-color:var(--wl-border)}
-.primary{background:var(--wl-sage);color:#17211B}
-.primary:hover{background:var(--wl-ivory);color:#17211B}
-.card{background:var(--wl-surface);border-color:var(--wl-border)}
-.card:hover{border-color:var(--wl-sage)}
-.appIcon{background:var(--wl-forest);border-color:var(--wl-slate);color:var(--wl-ivory)}
-.cardFoot{border-color:var(--wl-border)}
-.search svg{stroke:var(--wl-sage)}
-.search input{color:var(--wl-ivory)}
-.search input::placeholder{color:#D4DCCA}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--wl-focus);outline-offset:3px}
+/* WarLike Hub — local adapter for the canonical WarLike Clean palette.
+   Loaded after shared decoration. Keep foreground and surface paired,
+   including the legacy roadmap, and preserve the original layout. */
+html[data-warlike-app="warlike-hub"]{
+  --hub-link:#425D3E;
+  --hub-success:#315D3B;
+  --hub-warning:#76531E;
+}
+html[data-warlike-app="warlike-hub"] :is(.brand strong,.crumb,.mobileBrand,.hero h1,.directoryHeading h2,.card h3,.roadmapCard h3,.notice strong){color:var(--wl-text)}
+html[data-warlike-app="warlike-hub"] :is(.brand small,.sideLabel,.eyebrow,.tag,.footSide,.info,.hero p,.card p,.notice p,.sideNote p,.roadmapIntro,.roadmapCard p,.cardFoot small,.inner>footer){color:var(--wl-text-muted)}
+/* Explicit section context wins over the shared shell's accent selector. */
+html[data-warlike-app="warlike-hub"] :is(.hero,.directoryHeading) .eyebrow{color:var(--hub-link)}
+html[data-warlike-app="warlike-hub"] :is(.toplinks,.crumb span,.search input::placeholder){color:var(--wl-text-muted)}
+html[data-warlike-app="warlike-hub"] :is(.sideNote a,.cardFoot a,.roadmapLaunch,.mobileExplore,.mobileBrand span,.hero em){color:var(--hub-link)}
+html[data-warlike-app="warlike-hub"] :is(.toplinks a,.sideNote a,.cardFoot a,.roadmapLaunch,.mobileExplore):hover{color:var(--hub-link);text-decoration:underline}
+html[data-warlike-app="warlike-hub"] .search svg{stroke:var(--wl-text-muted)}
+html[data-warlike-app="warlike-hub"] .search input{color:var(--wl-text);background:var(--wl-input)}
+html[data-warlike-app="warlike-hub"] .search:focus-within{border-color:var(--wl-focus)}
+html[data-warlike-app="warlike-hub"] .nav button{background:var(--wl-surface-alt);color:var(--wl-text)}
+html[data-warlike-app="warlike-hub"] .nav button:hover{background:var(--wl-surface-hover);color:var(--wl-text)}
+html[data-warlike-app="warlike-hub"] .nav button[aria-current="true"]{background:var(--wl-selected);color:var(--wl-text)}
+html[data-warlike-app="warlike-hub"] .nav button span{background:var(--wl-forest);color:var(--wl-white)}
+html[data-warlike-app="warlike-hub"] :is(.menuToggle,.sideClose){background:var(--wl-surface-alt);border-color:var(--wl-border);color:var(--wl-text)}
+html[data-warlike-app="warlike-hub"] .hero .primary{background:var(--wl-focus);border-color:var(--wl-focus);color:var(--wl-white)}
+html[data-warlike-app="warlike-hub"] .hero .primary:hover{background:var(--wl-forest);border-color:var(--wl-forest);color:var(--wl-white)}
+html[data-warlike-app="warlike-hub"] .card:hover{border-color:var(--wl-focus)}
+html[data-warlike-app="warlike-hub"] .appIcon{background:var(--wl-surface-alt);border-color:var(--wl-border);color:var(--wl-text)}
+html[data-warlike-app="warlike-hub"] .cardFoot{border-color:var(--wl-border)}
+html[data-warlike-app="warlike-hub"] .card .fav{background:transparent;color:var(--wl-text-muted)}
+html[data-warlike-app="warlike-hub"] .card .fav[aria-pressed="true"]{color:var(--hub-warning)}
+html[data-warlike-app="warlike-hub"] .card .fav:hover{background:var(--wl-surface-hover)}
+/* Planned modules use the same light surfaces as the live catalogue. The
+   dashed border and explicit status keep the two kinds of card distinct. */
+html[data-warlike-app="warlike-hub"] .roadmapCard{
+  background:var(--wl-surface);
+  color:var(--wl-text);
+  border-color:var(--wl-border);
+  box-shadow:var(--wl-shadow);
+}
+html[data-warlike-app="warlike-hub"] .roadmapMeta{color:var(--wl-text-muted)}
+html[data-warlike-app="warlike-hub"] .roadmapMeta span:last-child{color:var(--hub-warning)}
+html[data-warlike-app="warlike-hub"] .roadmapCard:has(.roadmapLaunch) .roadmapMeta span:last-child{color:var(--hub-success)}
+html[data-warlike-app="warlike-hub"] :is(button,a,input):focus-visible{outline:3px solid var(--wl-focus);outline-offset:3px}
+/* The ecosystem notice deliberately has a dark background; don't inherit
+   the light theme's dark paragraph/outline from the shared stylesheet. */
+html[data-warlike-app="warlike-hub"] .warlike-update-notice p{color:#EBF5F0}
+html[data-warlike-app="warlike-hub"] .warlike-update-notice summary:focus-visible{outline-color:#FFF}
